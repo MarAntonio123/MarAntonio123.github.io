@@ -1,0 +1,63 @@
+:root{--noche:#1b0a1f;--vino:#571a3d;--rosa:#f4b6c2;--oro:#e6c17a;--perla:#fff6f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:linear-gradient(var(--noche),var(--vino) 60%,var(--noche)) fixed;color:var(--perla);font:500 1.25rem/1.7 'Cormorant Garamond',serif;text-align:center;overflow-x:hidden}
+h1,h2{font-family:'Great Vibes',cursive;font-weight:400;line-height:1.2}
+h1{font-size:clamp(3.2rem,13vw,6.5rem);color:var(--oro);text-shadow:0 0 30px #e6c17a66}
+h2{font-size:3rem;color:var(--rosa);margin:72px 0 20px}
+header{padding:56px 16px 32px}
+main{max-width:760px;margin:auto;padding:0 18px 110px}
+button{font:inherit;cursor:pointer;border:1px solid var(--oro);background:#1b0a1fcc;color:var(--perla);border-radius:40px}
+button:focus-visible{outline:3px solid var(--rosa);outline-offset:3px}
+
+#cielo{position:fixed;inset:0;pointer-events:none;z-index:-1}
+#cielo i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--perla);animation:brillar 3s ease-in-out infinite}
+@keyframes brillar{50%{opacity:.15}}
+
+#portada{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:30px;background:radial-gradient(var(--vino),var(--noche));font-size:1.7rem;transition:opacity 1.2s,visibility 1.2s}
+#portada.fuera{opacity:0;visibility:hidden}
+#abrir{width:150px;height:150px;font-size:5rem;color:var(--rosa);border-radius:50%;box-shadow:0 0 50px #f4b6c277;animation:latido 1.5s infinite}
+@keyframes latido{15%{transform:scale(1.12)}30%{transform:scale(1)}}
+
+/* Marco en forma de arco */
+#slider{position:relative;max-width:440px;margin:auto;aspect-ratio:3/4;overflow:hidden;border-radius:220px 220px 18px 18px;border:2px solid var(--oro);outline:1px solid var(--oro);outline-offset:8px;box-shadow:0 25px 60px #000a}
+#pista{display:flex;height:100%;transition:transform .8s ease}
+.foto{min-width:100%;height:100%;position:relative;display:flex;align-items:center;justify-content:center;background:var(--vino);padding:20px}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.flecha{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;line-height:1;font-size:2rem}
+#antes{left:10px}#despues{right:10px}
+#frase{margin-top:28px;font-style:italic;font-size:1.5rem}
+#puntos{display:flex;justify-content:center;gap:10px;margin-top:12px}
+#puntos button{width:11px;height:11px}
+#puntos button.activo{background:var(--oro)}
+
+#reloj{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#reloj div{border:1px solid #e6c17a66;border-radius:80px 80px 12px 12px;padding:22px 4px 14px}
+#reloj b{display:block;font-size:3.2rem;color:var(--oro);line-height:1.1}
+#carta{white-space:pre-line;font-size:1.45rem;background:var(--perla);color:var(--noche);padding:40px 26px;border-radius:8px;box-shadow:0 20px 50px #0008}
+#musica{position:fixed;right:14px;bottom:14px;z-index:5;padding:8px 20px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Detallitos ===== */
+#luna{position:absolute;top:70px;right:8%;width:60px;height:60px;border-radius:50%;box-shadow:-16px 10px 0 var(--oro);rotate:-10deg;filter:drop-shadow(0 0 14px var(--oro))}
+#fugaz{position:absolute;top:12%;left:-150px;width:120px;height:2px;background:linear-gradient(90deg,transparent,var(--perla));animation:fugaz 9s linear infinite}
+@keyframes fugaz{0%{transform:translate(0,0) rotate(18deg)}18%,100%{transform:translate(130vw,42vw) rotate(18deg)}}
+#luces{display:flex;justify-content:space-around;border-top:1px solid #e6c17a88}
+#luces i{width:10px;height:14px;margin-top:4px;border-radius:50%;background:var(--oro);box-shadow:0 0 14px 4px #e6c17a99;animation:brillar 2s infinite}
+#luces i:nth-child(even){margin-top:14px;background:var(--rosa);box-shadow:0 0 14px 4px #f4b6c299;animation-delay:1s}
+h2::after{content:"── ♥ ──";display:block;font-size:1rem;color:var(--oro)}
+.petalo{position:fixed;top:-20px;width:13px;height:17px;border-radius:80% 0 80% 0;background:#f4b6c2aa;pointer-events:none;animation:caer linear infinite}
+@keyframes caer{to{transform:translate(90px,110vh) rotate(520deg)}}
+.chispa{position:fixed;z-index:20;pointer-events:none;color:var(--rosa);animation:volar 1s ease-out forwards}
+@keyframes volar{to{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
+#razones{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+#razones button{height:160px;border-radius:70px 70px 14px 14px;padding:12px;transition:transform .3s,background .3s}
+#razones button.vista{background:var(--perla);color:var(--noche);transform:rotateY(360deg)}
+#sobre{width:min(300px,90%);height:190px;border-radius:10px;border:0;position:relative;background:linear-gradient(145deg,#d9899d,#f4b6c2)}
+#sobre::before{content:"";position:absolute;inset:0;background:#fff3;clip-path:polygon(0 0,100% 0,50% 58%)}
+#sobre span{position:absolute;left:50%;top:58%;translate:-50% -50%;width:56px;height:56px;border-radius:50%;background:var(--vino);color:var(--oro);line-height:56px;box-shadow:0 4px 10px #0006}
+#carta:not([hidden]){animation:subir 1s ease}
+@keyframes subir{from{opacity:0;transform:translateY(40px)}}
+#pregunta button{padding:10px 30px;margin:14px 6px;transition:translate .25s}
+#si{background:var(--oro);color:var(--noche)}
+#respuesta{font:2.5rem 'Great Vibes',cursive;color:var(--oro)}
+[hidden]{display:none!important}

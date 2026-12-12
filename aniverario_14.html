@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feliz aniversario, mi amor</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div id="cielo"><span id="luna"></span><span id="fugaz"></span></div>
+<div id="luces" aria-hidden="true"></div>
+
+<div id="portada">
+  <p>Tengo una sorpresa para ti</p>
+  <button id="abrir" aria-label="Abrir mi regalo">♥</button>
+  <p>Toca el corazón</p>
+</div>
+
+<header>
+  <h1 id="nombres"></h1>
+  <p>Un año y tres meses escribiendo nuestra historia</p>
+</header>
+
+<main>
+  <div id="slider">
+    <div id="pista"></div>
+    <button id="antes" class="flecha" aria-label="Foto anterior">‹</button>
+    <button id="despues" class="flecha" aria-label="Foto siguiente">›</button>
+  </div>
+  <p id="frase"></p>
+  <div id="puntos"></div>
+
+  <h2>Juntos desde hace</h2>
+  <div id="reloj"></div>
+
+  <h2>Razones por las que te amo</h2>
+  <div id="razones"></div>
+
+  <h2>Una carta para ti</h2>
+  <button id="sobre" aria-label="Abrir la carta"><span>♥</span></button>
+  <p id="carta" hidden></p>
+
+  <h2>Una última pregunta</h2>
+  <p>¿Quieres seguir sumando meses conmigo?</p>
+  <div id="pregunta"><button id="si">Sí, quiero</button> <button id="no">No</button></div>
+  <p id="respuesta" role="status"></p>
+</main>
+
+<button id="musica">Poner música</button>
+<audio id="audio" src="musica/bubuydudu.mp3" loop preload="auto"></audio>
+<script src="script.js"></script>
+</body>
+</html>
